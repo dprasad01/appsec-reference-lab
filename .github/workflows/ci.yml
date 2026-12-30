@@ -1,0 +1,31 @@
+name: AppSec CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run unit test suite
+        run: python -m unittest discover -s tests -v
+
+      - name: Audit hardened AndroidManifest sample
+        run: python mobile-security/static_manifest_audit.py mobile-security/android/AndroidManifest.security.xml
+
+      - name: Run lightweight secret pattern scan
+        run: python tools/secret_pattern_scanner.py .

@@ -1,0 +1,119 @@
+openapi: 3.1.0
+info:
+  title: Hardened Sample Billing API
+  version: 1.0.0
+  description: Reference OpenAPI contract illustrating API security best practices.
+servers:
+  - url: https://api.example.com/v1
+    description: Production HTTPS endpoint (never serve unencrypted HTTP)
+
+security:
+  - oauth2Bearer:
+      - invoices:read
+
+paths:
+  /invoices/{invoiceId}:
+    get:
+      summary: Retrieve an invoice owned by the authenticated caller
+      operationId: getInvoice
+      security:
+        - oauth2Bearer:
+            - invoices:read
+      parameters:
+        - name: invoiceId
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: "^inv-[0-9]{3,12}$"
+      responses:
+        "200":
+          description: Authorized invoice record
+          headers:
+            X-RateLimit-Remaining:
+              schema:
+                type: integer
+                minimum: 0
+            Cache-Control:
+              schema:
+                type: string
+                const: "no-store"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Invoice"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+
+components:
+  securitySchemes:
+    oauth2Bearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    Invoice:
+      type: object
+      additionalProperties: false
+      required: [invoiceId, amountCents, currency, status]
+      properties:
+        invoiceId:
+          type: string
+          pattern: "^inv-[0-9]{3,12}$"
+        amountCents:
+          type: integer
+          minimum: 0
+        currency:
+          type: string
+          pattern: "^[A-Z]{3}$"
+        status:
+          type: string
+          enum: [draft, open, paid, void]
+
+    ErrorResponse:
+      type: object
+      additionalProperties: false
+      required: [code, message]
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+
+  responses:
+    Unauthorized:
+      description: Missing or invalid bearer token
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    Forbidden:
+      description: Caller lacks ownership or required scope
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    TooManyRequests:
+      description: Rate limit exceeded
+      headers:
+        Retry-After:
+          schema:
+            type: integer
+            minimum: 1
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"

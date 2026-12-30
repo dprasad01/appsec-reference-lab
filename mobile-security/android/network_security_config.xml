@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hardened Android Network Security Configuration template -->
+<network-security-config>
+    <!-- Deny cleartext HTTP across the entire app -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <!-- Example domain config with certificate pinning (replace placeholder digests!) -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">api.example.com</domain>
+        <pin-set expiration="2028-01-01">
+            <!-- Primary pin (replace with SPKI SHA-256 base64 hash of your leaf/intermediate CA) -->
+            <pin digest="SHA-256">REPLACE_WITH_PRIMARY_SPKI_SHA256_BASE64=</pin>
+            <!-- Backup pin to prevent lockout during certificate rotation -->
+            <pin digest="SHA-256">REPLACE_WITH_BACKUP_SPKI_SHA256_BASE64=</pin>
+        </pin-set>
+    </domain-config>
+
+    <!-- User-installed CA certificates are trusted only in debug builds -->
+    <debug-overrides>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </debug-overrides>
+</network-security-config>

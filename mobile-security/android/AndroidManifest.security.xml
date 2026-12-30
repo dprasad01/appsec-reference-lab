@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hardened AndroidManifest reference template (not a complete buildable app). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.secureapp">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:debuggable="false"
+        android:usesCleartextTraffic="false"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="true"
+        android:label="SecureApp">
+
+        <!-- Launcher activity must be exported explicitly on Android 12+ -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Internal components stay non-exported -->
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false" />
+
+        <service
+            android:name=".SyncService"
+            android:exported="false" />
+
+        <provider
+            android:name=".InternalDataProvider"
+            android:authorities="com.example.secureapp.internal"
+            android:exported="false" />
+    </application>
+</manifest>

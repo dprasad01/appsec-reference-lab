@@ -1,0 +1,7 @@
+# All core demos, tools, and unit tests use the Python standard library only.
+# Python >= 3.10 is recommended.
+#
+# Optional dev/analysis tools you may install locally:
+# bandit>=1.7.9
+# semgrep>=1.90.0
+# pip-audit>=2.7.3
