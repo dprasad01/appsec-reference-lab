@@ -11,6 +11,7 @@ A practical, defensive cybersecurity sample repository covering **Web Applicatio
 | [web-security/](web-security/) | Parameterized SQL queries, XSS output encoding & CSP headers, CSRF token generation/verification, checklist | OWASP Top 10 (Web) |
 | [mobile-security/](mobile-security/) | Hardened Android manifest & network security config, iOS ATS config, XML static manifest auditor, checklist | OWASP MASVS |
 | [api-security/](api-security/) | BOLA/IDOR authorization checks, strict HS256 JWT validation, sliding-window rate limiter, OpenAPI 3.1 sample | OWASP API Security Top 10 |
+| [security-vapt-my-introduction/](security-vapt-my-introduction/) | Light-themed portfolio & VAPT reference page (OWASP Top 10, SAST/DAST/VAPT, findings register & introduction) | AppSec / VAPT |
 | [tools/](tools/) | Offline HTTP security header auditor and lightweight secret pattern scanner | Defense-in-depth / DevSecOps |
 | [tests/](tests/) | Automated `unittest` suite verifying both vulnerable behaviors (in isolation) and secure controls | CI/CD verification |
 

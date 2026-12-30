@@ -1,0 +1,1037 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Application Security Engineer — Introduction, OWASP Top 10, SAST/DAST/VAPT &amp; Findings</title>
+  <meta name="description" content="Light, self-contained portfolio and reference page by an Application Security Engineer with 5 years of experience in VAPT, SAST, DAST, Web, Mobile, and API Penetration Testing.">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --muted: #64748b;
+      --accent: #0369a1;
+      --accent-soft: #e0f2fe;
+      --accent-border: #bae6fd;
+      --crit-bg: #fef2f2;
+      --crit-fg: #991b1b;
+      --crit-bd: #fecaca;
+      --high-bg: #fff7ed;
+      --high-fg: #9a3412;
+      --high-bd: #fed7aa;
+      --med-bg: #fefce8;
+      --med-fg: #854d0e;
+      --med-bd: #fef08a;
+      --low-bg: #eff6ff;
+      --low-fg: #1e40af;
+      --low-bd: #bfdbfe;
+      --ok-bg: #f0fdf4;
+      --ok-fg: #166534;
+      --ok-bd: #bbf7d0;
+      --radius: 12px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .nav a { color: var(--text-secondary); padding: 0.25rem 0; }
+    .nav a:hover { color: var(--accent); text-decoration: none; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    /* Hero / Introduction */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.65rem;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .hero p {
+      margin: 0 0 1.25rem;
+      max-width: 78ch;
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .pill {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .metric {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+
+    .metric span {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    section {
+      margin-top: 2rem;
+      scroll-margin-top: 4.5rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      color: var(--text);
+    }
+
+    .section-head p {
+      margin: 0.2rem 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      box-shadow: var(--shadow);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .card h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+
+    .card p, .card li {
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+    }
+
+    .card ul {
+      margin: 0.4rem 0 0;
+      padding-left: 1.15rem;
+    }
+
+    /* Buttons & Filters */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: 8px;
+      padding: 0.42rem 0.8rem;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.9rem;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 0.48rem 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    /* OWASP Details */
+    .owasp-list {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    details.owasp-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem 1.05rem;
+      box-shadow: var(--shadow);
+    }
+
+    details.owasp-item[open] {
+      border-color: var(--accent-border);
+    }
+
+    details.owasp-item summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    details.owasp-item summary::-webkit-details-marker { display: none; }
+
+    .owasp-title {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .code-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 0.15rem 0.45rem;
+      border-radius: 6px;
+    }
+
+    .owasp-body {
+      margin-top: 0.8rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+    }
+
+    .owasp-body strong {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.72rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-soft);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .sev {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid;
+      white-space: nowrap;
+    }
+
+    .sev-critical { background: var(--crit-bg); color: var(--crit-fg); border-color: var(--crit-bd); }
+    .sev-high { background: var(--high-bg); color: var(--high-fg); border-color: var(--high-bd); }
+    .sev-medium { background: var(--med-bg); color: var(--med-fg); border-color: var(--med-bd); }
+    .sev-low { background: var(--low-bg); color: var(--low-fg); border-color: var(--low-bd); }
+
+    .domain-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.15rem 0.48rem;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    /* Methodology steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.8rem;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .step-num {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .note {
+      margin-top: 0.75rem;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-bd);
+      color: var(--ok-fg);
+      font-size: 0.86rem;
+    }
+
+    .count-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-left: auto;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.15rem 1.25rem;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    @media print {
+      .topbar, .controls, .btn { display: none !important; }
+      body { background: #ffffff; }
+      .hero, .card, details.owasp-item, .table-wrap, .step-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      details.owasp-item { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">AS</div>
+        <span>Application Security Engineer &bull; VAPT &amp; AppSec</span>
+      </div>
+      <nav class="nav" aria-label="Page sections">
+        <a href="#introduction">Introduction</a>
+        <a href="#owasp-top-10">OWASP Top 10</a>
+        <a href="#sast-dast-vapt">SAST / DAST / VAPT</a>
+        <a href="#findings">Security Findings</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#checklists">Checklists</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- INTRODUCTION -->
+    <section id="introduction" class="hero" aria-label="Personal Introduction">
+      <span class="eyebrow">Application Security Engineer &bull; 5 Years Experience</span>
+      <h1>My Introduction &amp; Web / Mobile / API Application Security Reference</h1>
+      <p>
+        I am an <strong>Application Security Engineer</strong> with <strong>5 years of hands-on experience</strong> in
+        <strong>VAPT</strong> (Vulnerability Assessment &amp; Penetration Testing), <strong>SAST</strong> (Static Application
+        Security Testing), <strong>DAST</strong> (Dynamic Application Security Testing),
+        <strong>Mobile Application Security Testing</strong> (Android &amp; iOS),
+        <strong>Web Application Security Testing</strong>, and <strong>API Penetration Testing</strong>.
+        I specialize in identifying real-world security vulnerabilities aligned with OWASP standards, validating
+        findings manually to eliminate false positives, integrating automated security gates into CI/CD pipelines,
+        and partnering with engineering teams to deliver clear, actionable remediation guidance.
+      </p>
+
+      <div class="skill-pills">
+        <span class="pill">VAPT (Web, Mobile &amp; API)</span>
+        <span class="pill">SAST &amp; Secure Code Review</span>
+        <span class="pill">DAST &amp; Runtime Testing</span>
+        <span class="pill">OWASP Top 10 (Web)</span>
+        <span class="pill">OWASP API Security Top 10</span>
+        <span class="pill">OWASP MASVS (Android / iOS)</span>
+        <span class="pill">SCA &amp; Dependency Security</span>
+        <span class="pill">DevSecOps &amp; CI/CD Gates</span>
+        <span class="pill">Threat Modeling</span>
+        <span class="pill">CVSS Risk Scoring &amp; Reporting</span>
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <strong>5 Years</strong>
+          <span>VAPT, SAST, DAST &amp; AppSec Experience</span>
+        </div>
+        <div class="metric">
+          <strong>3 Core Domains</strong>
+          <span>Web, Mobile (Android/iOS) &amp; API</span>
+        </div>
+        <div class="metric">
+          <strong>OWASP Aligned</strong>
+          <span>Top 10 Web, API Top 10 &amp; MASVS</span>
+        </div>
+        <div class="metric">
+          <strong>Full Lifecycle</strong>
+          <span>Recon, Manual Testing, Fix &amp; Retest</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE CAPABILITIES -->
+    <section aria-label="Core testing domains">
+      <div class="grid-3">
+        <article class="card">
+          <h3>Web Application Penetration Testing</h3>
+          <ul>
+            <li>End-to-end manual &amp; automated OWASP Top 10 testing</li>
+            <li>Authentication, session management, CSRF &amp; access control reviews</li>
+            <li>Injection testing (SQLi, XSS, SSTI, Command, XXE) &amp; SSRF</li>
+            <li>Business logic abuse, file upload bypass &amp; security headers</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Mobile Application Testing (Android &amp; iOS)</h3>
+          <ul>
+            <li>OWASP MASVS static &amp; dynamic analysis (APK / IPA)</li>
+            <li>Insecure storage, backup exposure, hardcoded secrets &amp; logging</li>
+            <li>TLS enforcement, certificate pinning &amp; ATS configuration review</li>
+            <li>Exported components, deep links, WebViews &amp; biometric bypasses</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>API Penetration Testing</h3>
+          <ul>
+            <li>REST &amp; GraphQL testing aligned with OWASP API Top 10 (2023)</li>
+            <li>BOLA / IDOR, BFLA, mass assignment &amp; excessive data exposure</li>
+            <li>JWT validation, OAuth 2.0 / OIDC flows &amp; token lifecycle checks</li>
+            <li>Rate limiting, pagination abuse, CORS &amp; OpenAPI contract review</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- OWASP TOP 10 -->
+    <section id="owasp-top-10">
+      <div class="section-head">
+        <div>
+          <h2>OWASP Top 10 (2021) — Web Application Security Risks</h2>
+          <p>Click any category to expand typical vulnerabilities, penetration testing checks, and remediation steps.</p>
+        </div>
+        <div class="controls">
+          <button class="btn" id="owasp-expand">Expand All</button>
+          <button class="btn" id="owasp-collapse">Collapse All</button>
+        </div>
+      </div>
+
+      <div class="owasp-list" id="owasp-list">
+        <details class="owasp-item" open>
+          <summary>
+            <span class="owasp-title"><span class="code-tag">A01:2021</span> Broken Access Control</span>
+            <span class="sev sev-critical">Critical</span>
+          </summary>
+          <div class="owasp-body">
+            <div><strong>Common Issues</strong>IDOR / BOLA, horizontal &amp; vertical privilege escalation, forced browsing, missing function-level checks, CORS misconfiguration, CSRF on state-changing requests.</div>
+            <div><strong>VAPT / Testing Focus</strong>Swap user IDs, object GUIDs, and roles across low/high-privilege accounts; replay admin endpoints with standard tokens; inspect <code>Access-Control-Allow-Origin</code> &amp; <code>Vary</code> headers.</div>
+            <div><strong>Remediation</strong>Deny by default, enforce server-side object/role ownership on every request, disable directory listing, and apply strict CSRF tokens + <code>SameSite</code> cookies.</div>
+          </div>
+        </details>
+
+        <details class="owasp-item">
+          <summary>
+            <span class="owasp-title"><span class="code-tag">A02:2021</span> Cryptographic Failures</span>
+            <span class="sev sev-high">High</span>
+          </summary>
+          <div class="owasp-body">
+            <div><strong>Common Issues</strong>Cleartext HTTP transmission, weak TLS versions/ciphers, MD5/SHA-1 password hashing, hardcoded secrets, weak RNG, sensitive data cached or logged.</div>
+            <div><strong>VAPT / Testing Focus</strong>Check TLS configs, HSTS header, certificate validity, cookie <code>Secure</code> flag, password storage algorithms in SAST, and secrets across source/mobile bundles.</div>
+            <div><strong>Remediation</strong>Enforce TLS 1.2/1.3 + HSTS, hash passwords with Argon2id/bcrypt/scrypt, use authenticated encryption (AES-GCM), and move secrets to a vault/KMS.</div>
+          </div>
+        </details>
+
+        <details class="owasp-item">
+          <summary>
+            <span class="owasp-title"><span class="code-tag">A03:2021</span> Injection (SQLi, XSS, Command, SSTI)</span>
+            <span class="sev sev-critical">Critical</span>
+          </summary>
+          <div class="owasp-body">
+            <div><strong>Common Issues</strong>SQL / NoSQL injection, reflected/stored/DOM XSS, OS command injection, LDAP/XPath injection, server-side template injection (SSTI).</div>
+            <div><strong>VAPT / Testing Focus</strong>Review data sinks via SAST and probe all input vectors (params, headers, JSON, file names, cookies) with safe canary/syntax checks during DAST &amp; manual VAPT.</div>
+            <div><strong>Remediation</strong>Use parameterized queries/prepared statements, context-aware output encoding, strict CSP, allowlist validation, and avoid shell string concatenation.</div>
+          </div>
+        </details>
+
+        <details class="owasp-item">
+          <summary>
+            <span class="owasp-title"><span class="code-tag">A04:2021</span> Insecure Design</span>
+            <span class="sev sev-high">High</span>
+          </summary>
+          <div class="owasp-body">
+            <div><strong>Common Issues</strong>Missing threat modeling, race conditions, workflow bypasses (checkout/MFA), insecure password reset, missing rate limiting and anti-automation.</div>
+            <div><strong>VAPT / Testing Focus</strong>Test multi-step flows out of order, replay coupons/OTPs, probe negative quantities, and verify server-side price/state recalculation.</div>
+            <div><strong>Remediation</strong>Embed threat modeling in design reviews, define abuse cases, enforce state machines server-side, and apply velocity/rate limits on sensitive flows.</div>
+          </div>
+        </details>
+
+        <details class="owasp-item">
+          <summary>
+            <span class="owasp-title"><span class="code-tag">A05:2021</span> Security Misconfiguration</span>
+            <span class="sev sev-high">High</span>
+          </summary>
+          <div class="owasp-body">
+            <div><strong>Common Issues</strong>Default credentials, debug endpoints/stack traces in production, missing HTTP security headers, overly permissive cloud storage, XXE enabled.</div>
+            <div><strong>VAPT / Testing Focus</strong>Enumerate exposed admin/actuator/Swagger paths, verify response headers (<code>CSP</code>, <code>X-Content-Type-Options</code>, <code>Referrer-Policy</code>), and test XML parsers for external entities.</div>
+            <div><strong>Remediation</strong>Harden configs via IaC baselines, disable unused features/accounts, strip verbose errors, and automate config checks in CI/CD.</div>
+          </div>
+        </details>
+
+        <details class="owasp-item">
+          <summary>
+            <span class="owasp-title"><span class="code-tag">A06:2021</span> Vulnerable and Outdated Components</span>
+            <span class="sev sev-high">High</span>
+          </summary>
+          <div class="owasp-body">
+            <div><strong>Common Issues</strong>Unpatched server/client libraries with known CVEs, unsupported runtime versions, abandoned transitive dependencies, missing inventory/SBOM.</div>
+            <div><strong>VAPT / Testing Focus</strong>Fingerprint frameworks via DAST/headers and audit lockfiles (<code>package-lock.json</code>, <code>requirements.txt</code>, <code>pom.xml</code>, <code>build.gradle</code>) via SCA tools.</div>
+            <div><strong>Remediation</strong>Maintain lockfiles and SBOMs, run continuous SCA scanning (Dependabot/Trivy/OSV), verify exploitability, and patch critical CVEs promptly.</div>
+          </div>
+        </details>
+
+        <details class="owasp-item">
+          <summary>
+            <span class="owasp-title"><span class="code-tag">A07:2021</span> Identification and Authentication Failures</span>
+            <span class="sev sev-high">High</span>
+          </summary>
+          <div class="owasp-body">
+            <div><strong>Common Issues</strong>Weak password policies, credential stuffing, session fixation, predictable tokens, missing MFA, improper logout/token revocation, JWT weaknesses.</div>
+            <div><strong>VAPT / Testing Focus</strong>Check brute-force lockouts, username enumeration, session rotation after login, cookie flags (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code>), and JWT <code>alg</code>/<code>exp</code>/<code>iss</code>/<code>aud</code> enforcement.</div>
+            <div><strong>Remediation</strong>Enforce MFA, rate-limit authentication, rotate session IDs on privilege change, invalidate tokens server-side on logout, and validate JWTs against strict allowlists.</div>
+          </div>
+        </details>
+
+        <details class="owasp-item">
+          <summary>
+            <span class="owasp-title"><span class="code-tag">A08:2021</span> Software and Data Integrity Failures</span>
+            <span class="sev sev-high">High</span>
+          </summary>
+          <div class="owasp-body">
+            <div><strong>Common Issues</strong>Insecure deserialization, unsigned auto-updates/artifacts, untrusted CI/CD plugins, missing Subresource Integrity (SRI) on third-party scripts.</div>
+            <div><strong>VAPT / Testing Focus</strong>Inspect serialized blobs, <code>pickle</code>/<code>yaml.load</code>/Java gadget sinks in SAST, branch protection rules, and external <code>&lt;script&gt;</code> tags for SRI hashes.</div>
+            <div><strong>Remediation</strong>Use safe data formats (JSON), sign and verify release artifacts/dependencies, enforce least-privilege CI/CD tokens, and add SRI for external assets.</div>
+          </div>
+        </details>
+
+        <details class="owasp-item">
+          <summary>
+            <span class="owasp-title"><span class="code-tag">A09:2021</span> Security Logging and Monitoring Failures</span>
+            <span class="sev sev-medium">Medium</span>
+          </summary>
+          <div class="owasp-body">
+            <div><strong>Common Issues</strong>Missing audit logs for logins/access denials, lack of alerting on anomalous traffic, secrets/tokens/PII written to application logs, log injection.</div>
+            <div><strong>VAPT / Testing Focus</strong>Verify whether failed auth, IDOR attempts, and admin actions generate structured, tamper-resistant logs without exposing credentials or session tokens.</div>
+            <div><strong>Remediation</strong>Centralize structured audit logs (SIEM), alert on high-signal abuse patterns, sanitize CR/LF log inputs, and redact sensitive fields.</div>
+          </div>
+        </details>
+
+        <details class="owasp-item">
+          <summary>
+            <span class="owasp-title"><span class="code-tag">A10:2021</span> Server-Side Request Forgery (SSRF)</span>
+            <span class="sev sev-high">High</span>
+          </summary>
+          <div class="owasp-body">
+            <div><strong>Common Issues</strong>User-controlled URLs fetched by backend services (webhooks, PDF/image fetchers, URL previews) reaching internal networks or cloud metadata endpoints.</div>
+            <div><strong>VAPT / Testing Focus</strong>Test URL parameters, import-by-URL features, and XML/SVG processors using authorized out-of-band callbacks and allowlist bypass checks (redirects, DNS rebinding).</div>
+            <div><strong>Remediation</strong>Enforce strict domain/IP allowlists, block loopback/private/link-local ranges after DNS resolution, disable unnecessary redirects, and enforce IMDSv2.</div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- SAST, DAST, VAPT -->
+    <section id="sast-dast-vapt">
+      <div class="section-head">
+        <div>
+          <h2>SAST, DAST, IAST, SCA &amp; VAPT Comparison</h2>
+          <p>How automated security testing and manual penetration testing work together across the secure SDLC.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Practice</th>
+              <th>Type</th>
+              <th>SDLC Stage</th>
+              <th>Best For Detecting</th>
+              <th>Strengths</th>
+              <th>Typical Tools / Approach</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>SAST</strong><br><span class="muted">Static Analysis</span></td>
+              <td>White-box</td>
+              <td>IDE / PR / Build</td>
+              <td>Injection sinks, hardcoded secrets, unsafe crypto, insecure deserialization</td>
+              <td>Finds defects early before deployment; points to exact file &amp; line</td>
+              <td>Semgrep, Bandit, CodeQL, SonarQube, manual code review</td>
+            </tr>
+            <tr>
+              <td><strong>DAST</strong><br><span class="muted">Dynamic Analysis</span></td>
+              <td>Black-box</td>
+              <td>Staging / QA / Prod</td>
+              <td>Misconfigurations, missing headers, TLS issues, exposed paths, runtime XSS/SQLi</td>
+              <td>Language-agnostic; verifies live HTTP behavior &amp; deployment configs</td>
+              <td>OWASP ZAP, Burp Suite, Nuclei, Nikto</td>
+            </tr>
+            <tr>
+              <td><strong>SCA</strong><br><span class="muted">Software Composition</span></td>
+              <td>Dependency</td>
+              <td>Build / Continuous</td>
+              <td>Known CVEs in open-source libraries, outdated packages, license risks</td>
+              <td>Tracks direct &amp; transitive dependencies; produces SBOM visibility</td>
+              <td>Trivy, Dependency-Check, OSV-Scanner, pip-audit, npm audit</td>
+            </tr>
+            <tr>
+              <td><strong>IAST</strong><br><span class="muted">Interactive Analysis</span></td>
+              <td>Gray-box</td>
+              <td>QA / Integration</td>
+              <td>Runtime dataflow issues confirmed during functional test execution</td>
+              <td>Combines runtime context with code-level accuracy; lower noise</td>
+              <td>Instrumented QA agents alongside automated test suites</td>
+            </tr>
+            <tr>
+              <td><strong>VAPT</strong><br><span class="muted">Manual + Automated</span></td>
+              <td>Black / Gray / White</td>
+              <td>Pre-release / Periodic</td>
+              <td>IDOR/BOLA, business logic flaws, chained exploits, auth/MFA bypasses</td>
+              <td>Human judgment eliminates false positives and measures real risk</td>
+              <td>Burp Suite Pro, MobSF, Frida, Postman, custom verification scripts</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- COMMON FINDINGS REGISTER -->
+    <section id="findings">
+      <div class="section-head">
+        <div>
+          <h2>Common Security Findings &amp; Representative Register</h2>
+          <p>Filter representative findings encountered across Web, Mobile, and API security assessments.</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <input id="finding-search" class="search-input" type="search" placeholder="Search findings (e.g. JWT, XSS, IDOR, SSL, CORS, SQLi)...">
+        <button class="btn filter-btn active" data-domain="all">All</button>
+        <button class="btn filter-btn" data-domain="Web">Web</button>
+        <button class="btn filter-btn" data-domain="API">API</button>
+        <button class="btn filter-btn" data-domain="Mobile">Mobile</button>
+        <span class="count-label" id="finding-count"></span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Finding Title</th>
+              <th>Domain</th>
+              <th>Severity</th>
+              <th>Reference</th>
+              <th>Recommended Fix</th>
+            </tr>
+          </thead>
+          <tbody id="findings-body"></tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <strong>Note:</strong> All rows above are representative, anonymized educational finding templates used to
+        demonstrate common AppSec assessment categories and remediation guidance (no confidential client data).
+      </div>
+    </section>
+
+    <!-- METHODOLOGY -->
+    <section id="methodology">
+      <div class="section-head">
+        <div>
+          <h2>Web, Mobile &amp; API VAPT Methodology</h2>
+          <p>Repeatable end-to-end engagement workflow from scoping through verified remediation.</p>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-num">Step 1 &bull; Scoping</div>
+          <h3>Rules of Engagement</h3>
+          <p>Define target URLs, API specs, mobile builds, test accounts, environments, and testing windows.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">Step 2 &bull; Discovery</div>
+          <h3>Mapping &amp; Recon</h3>
+          <p>Map roles, endpoints, parameters, authentication flows, third-party integrations, and attack surface.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">Step 3 &bull; Automated</div>
+          <h3>SAST, DAST &amp; SCA</h3>
+          <p>Run static code checks, dependency audits, and dynamic scans to surface baseline issues quickly.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">Step 4 &bull; Manual VAPT</div>
+          <h3>Deep Exploitation &amp; Logic</h3>
+          <p>Manually validate auth, access control, business logic, JWTs, mobile storage, and chained risks.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">Step 5 &bull; Reporting</div>
+          <h3>CVSS &amp; Remediation</h3>
+          <p>Document reproducible steps, business impact, severity ratings, and developer-ready fixes.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">Step 6 &bull; Retesting</div>
+          <h3>Verification &amp; Closure</h3>
+          <p>Re-test patched builds, verify no regressions were introduced, and update CI/CD security checks.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKLISTS -->
+    <section id="checklists">
+      <div class="section-head">
+        <div>
+          <h2>Quick Review Checklists</h2>
+          <p>Concise pre-release verification items across web, API, mobile, and DevSecOps pipelines.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <h3>Web Application Checklist</h3>
+          <ul>
+            <li>Parameterized SQL queries &amp; context-aware output escaping everywhere</li>
+            <li>Strict <code>Content-Security-Policy</code>, <code>HSTS</code>, <code>X-Content-Type-Options: nosniff</code>, <code>Referrer-Policy</code></li>
+            <li>Session cookies flagged <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax/Strict</code></li>
+            <li>Anti-CSRF protection &amp; strict server-side authorization on every route</li>
+            <li>Safe file uploads (type allowlist, size limit, outside webroot, no executable content)</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>API &amp; Microservices Checklist</h3>
+          <ul>
+            <li>Object-level ownership (BOLA) &amp; function-level role checks (BFLA) on every handler</li>
+            <li>Strict JWT validation (algorithm allowlist, signature, <code>exp</code>, <code>iss</code>, <code>aud</code>)</li>
+            <li>DTO allowlists to prevent mass assignment &amp; unintended data exposure</li>
+            <li>Rate limits, pagination caps, request timeouts &amp; payload size limits</li>
+            <li>OpenAPI schema validation, restricted CORS origins &amp; no debug stack traces</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Mobile App (Android / iOS) Checklist</h3>
+          <ul>
+            <li>Sensitive tokens stored in Android Keystore / iOS Keychain (never plaintext prefs)</li>
+            <li><code>allowBackup="false"</code>, <code>debuggable="false"</code>, <code>usesCleartextTraffic="false"</code> in release builds</li>
+            <li>Strict iOS App Transport Security (<code>NSAllowsArbitraryLoads = false</code>)</li>
+            <li>Explicit <code>android:exported="false"</code> on internal components &amp; validated deep links</li>
+            <li>Hardened WebViews (disable unused JS bridges and file access)</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>DevSecOps / CI/CD Checklist</h3>
+          <ul>
+            <li>Pre-commit &amp; CI secret scanning to block accidental credential commits</li>
+            <li>Automated SAST &amp; SCA checks on pull requests with severity thresholds</li>
+            <li>Scheduled DAST baseline scans against staging environments</li>
+            <li>Pinned dependencies, SBOM generation &amp; least-privilege CI tokens</li>
+            <li>Documented <code>SECURITY.md</code> and responsible disclosure workflow</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>Application Security Engineer &bull; 5 Years Experience (VAPT, SAST, DAST, Web, Mobile &amp; API)</span>
+      <span>Part of <a href="https://github.com/dprasad01/appsec-reference-lab">dprasad01/appsec-reference-lab</a></span>
+    </div>
+  </footer>
+
+  <script>
+    "use strict";
+
+    const FINDINGS = [
+      { id: "F-01", title: "SQL Injection in Search / Filter Parameter", domain: "Web", severity: "Critical", ref: "OWASP A03:2021", fix: "Use parameterized queries / ORM bound parameters." },
+      { id: "F-02", title: "Broken Object Level Authorization (BOLA / IDOR)", domain: "API", severity: "Critical", ref: "OWASP API1:2023", fix: "Enforce caller ownership and tenant checks on every object ID lookup." },
+      { id: "F-03", title: "Stored / Reflected Cross-Site Scripting (XSS)", domain: "Web", severity: "High", ref: "OWASP A03:2021", fix: "Apply context-aware output encoding and a strict Content-Security-Policy." },
+      { id: "F-04", title: "JWT Signature / Algorithm ('alg: none') Bypass", domain: "API", severity: "Critical", ref: "OWASP API2:2023", fix: "Enforce an explicit algorithm allowlist and validate signature, exp, iss, and aud." },
+      { id: "F-05", title: "Server-Side Request Forgery (SSRF) via Webhook / URL Fetch", domain: "Web", severity: "High", ref: "OWASP A10:2021", fix: "Allowlist destinations and block private/link-local/metadata IP ranges." },
+      { id: "F-06", title: "Broken Function Level Authorization (Admin Endpoint Exposed)", domain: "API", severity: "High", ref: "OWASP API5:2023", fix: "Enforce centralized role/scope checks on all privileged routes." },
+      { id: "F-07", title: "Mass Assignment / Unrestricted Property Binding", domain: "API", severity: "High", ref: "OWASP API3:2023", fix: "Bind requests to explicit allowlisted DTO fields only." },
+      { id: "F-08", title: "Cross-Site Request Forgery (CSRF) on State-Changing Form", domain: "Web", severity: "Medium", ref: "OWASP A01:2021", fix: "Validate CSPRNG synchronizer tokens and set SameSite cookies." },
+      { id: "F-09", title: "Missing Rate Limiting on Auth & OTP Endpoints", domain: "API", severity: "High", ref: "OWASP API4:2023", fix: "Apply sliding-window/token-bucket throttling, backoff, and lockout controls." },
+      { id: "F-10", title: "Insecure Local Storage of Session Tokens (Plaintext)", domain: "Mobile", severity: "High", ref: "MASVS-STORAGE", fix: "Store secrets exclusively in Android Keystore / EncryptedSharedPreferences or iOS Keychain." },
+      { id: "F-11", title: "Cleartext HTTP Traffic Allowed in Release App", domain: "Mobile", severity: "High", ref: "MASVS-NETWORK", fix: "Set usesCleartextTraffic='false' and enforce strict iOS ATS." },
+      { id: "F-12", title: "Android Backup & Debuggable Flags Enabled in Release", domain: "Mobile", severity: "Medium", ref: "MASVS-CODE", fix: "Set android:allowBackup='false' and android:debuggable='false'." },
+      { id: "F-13", title: "Unprotected Exported Android Activity / Receiver", domain: "Mobile", severity: "High", ref: "MASVS-PLATFORM", fix: "Set android:exported='false' on internal components or guard with permissions." },
+      { id: "F-14", title: "Hardcoded API Keys / Secrets in Client Bundle or Repo", domain: "Mobile", severity: "High", ref: "MASVS-CRYPTO", fix: "Move secrets server-side, rotate exposed values, and enforce CI secret scanning." },
+      { id: "F-15", title: "Overly Permissive CORS Policy with Credentials", domain: "Web", severity: "Medium", ref: "OWASP A05:2021", fix: "Allowlist trusted origins explicitly; never reflect arbitrary Origins with credentials." },
+      { id: "F-16", title: "Missing Security Headers (CSP, HSTS, X-Content-Type-Options)", domain: "Web", severity: "Low", ref: "OWASP A05:2021", fix: "Configure baseline security headers consistently at edge/app layer." },
+      { id: "F-17", title: "Unrestricted File Upload (Missing Type / Size Checks)", domain: "Web", severity: "High", ref: "OWASP A04:2021", fix: "Allowlist MIME/extensions, cap size, rename files, and store outside webroot." },
+      { id: "F-18", title: "Verbose Stack Traces & Sensitive Data in Responses / Logs", domain: "API", severity: "Medium", ref: "OWASP A09:2021", fix: "Return generic client errors and redact tokens/PII from structured logs." }
+    ];
+
+    let activeDomain = "all";
+
+    function renderFindings() {
+      const tbody = document.getElementById("findings-body");
+      const query = document.getElementById("finding-search").value.trim().toLowerCase();
+      tbody.replaceChildren();
+
+      const filtered = FINDINGS.filter((item) => {
+        const domainMatch = activeDomain === "all" || item.domain === activeDomain;
+        const textMatch = !query || [item.id, item.title, item.domain, item.severity, item.ref, item.fix]
+          .some((field) => field.toLowerCase().includes(query));
+        return domainMatch && textMatch;
+      });
+
+      filtered.forEach((item) => {
+        const tr = document.createElement("tr");
+
+        const tdId = document.createElement("td");
+        tdId.textContent = item.id;
+
+        const tdTitle = document.createElement("td");
+        const strong = document.createElement("strong");
+        strong.textContent = item.title;
+        tdTitle.appendChild(strong);
+
+        const tdDomain = document.createElement("td");
+        const domBadge = document.createElement("span");
+        domBadge.className = "domain-badge";
+        domBadge.textContent = item.domain;
+        tdDomain.appendChild(domBadge);
+
+        const tdSev = document.createElement("td");
+        const sev = document.createElement("span");
+        sev.className = "sev sev-" + item.severity.toLowerCase();
+        sev.textContent = item.severity;
+        tdSev.appendChild(sev);
+
+        const tdRef = document.createElement("td");
+        tdRef.textContent = item.ref;
+
+        const tdFix = document.createElement("td");
+        tdFix.textContent = item.fix;
+
+        tr.append(tdId, tdTitle, tdDomain, tdSev, tdRef, tdFix);
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("finding-count").textContent =
+        filtered.length + " of " + FINDINGS.length + " findings";
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeDomain = btn.dataset.domain;
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderFindings();
+      });
+    });
+
+    document.getElementById("finding-search").addEventListener("input", renderFindings);
+
+    document.getElementById("owasp-expand").addEventListener("click", () => {
+      document.querySelectorAll("details.owasp-item").forEach((d) => { d.open = true; });
+    });
+
+    document.getElementById("owasp-collapse").addEventListener("click", () => {
+      document.querySelectorAll("details.owasp-item").forEach((d) => { d.open = false; });
+    });
+
+    renderFindings();
+  </script>
+</body>
+</html>
